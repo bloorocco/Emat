@@ -1,0 +1,38 @@
+INFO:     Will watch for changes in these directories: ['/Users/jackson/Downloads/emat/emat']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [18823] using StatReload
+INFO:     Started server process [18826]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60808 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60812 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60812 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60822 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60856 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60858 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60860 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60869 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60870 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60871 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60872 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60885 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60885 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 60887) - "WebSocket /ws/positions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:60885 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60885 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60885 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60885 - "GET /api/terminals?t=1760064180393 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60886 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60886 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /api/terminals?t=1760064191756 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /api/terminals?t=1760064194249 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60890 - "GET /api/terminals/5 HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'auth_utils.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)

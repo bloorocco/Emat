@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Terminal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <style>
+    .wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+    .row{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .muted{color:#667085}
+    ul.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0}
+    ul.pills li{padding:6px 10px;border-radius:999px;background:#f2f4f7;border:1px solid #e5e7eb}
+    form.inline{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    input{padding:9px 12px;border:1px solid #e4e7ec;border-radius:10px}
+    button{padding:9px 12px;border-radius:10px;border:1px solid #e4e7ec;background:#f9fafb;cursor:pointer}
+    button.primary{background:#ef4444;color:#fff;border-color:#ef4444}
+  </style>
+</head>
+<body>
+  <header>
+  <div class="brand"><div class="brand-badge">LM</div>Landmark Fleet Dashboard</div>
+    <div id="centerCity" class="center-city"></div>
+    <nav class="nav">
+      <a class="btn primary" href="/map">Live Map</a>
+      <a class="btn secondary" href="/terminals">Terminals</a>
+      <a class="btn secondary" href="/trucks">Trucks</a>
+      <a class="btn subtle" href="/">Back to Dashboard</a>
+      <span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="/terminals" class="muted">← Back to Terminals</a>
+  <h1 id="title">Terminal</h1>
+  <div class="muted" id="loc"></div>
+  <div id="localTime" class="local-time muted" style="margin-top:6px"></div>
+
+    <div class="row">
+      <div class="card">
+        <h3>People</h3>
+  <ul id="staffList" class="pills"></ul>
+        <form class="inline" onsubmit="return save('staff', this)">
+          <input name="items" placeholder="Add staff (comma-separated)" />
+          <button class="primary">Save Staff</button>
+        </form>
+
+        <h3>Trucks</h3>
+  <ul id="truckList" class="pills"></ul>
+        <form class="inline" onsubmit="return save('trucks', this)">
+          <input name="items" placeholder="Add trucks (comma-separated)" />
+          <button class="primary">Save Trucks</button>
+        </form>
+
+        <h3>Trailers</h3>
+  <ul id="trailerList" class="pills"></ul>
+        <form class="inline" onsubmit="return save('trailers', this)">
+          <input name="items" placeholder="Add trailers (comma-separated)" />
+          <button class="primary">Save Trailers</button>
+        </form>
+      </div>
+
+      <div class="card" id="terminalFleetCard">
+        <h3 id="terminalFleetTitle">Summary</h3>
+        <p id="terminalFleetNote" class="muted">Assign staff, trucks, and trailers after creation.</p>
+        <div id="counts" class="muted"></div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:18px 8px;color:#6b7280;font-size:13px">
+    <div class="container">
+      <div class="footer-note">EMat demo • Simple JSON persistence • Not for production</div>
+    </div>
+  </footer>
+
+  <script>
+    const tid = +location.pathname.split('/').pop();
+    function csv(v){ return (v||'').split(',').map(x=>x.trim()).filter(Boolean); }
+    async function j(u,o){ const r=await fetch(u,o); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+  function pills(arr, kind){ return arr.map(x=>`<li>${x} <button class="pill-remove" data-kind="${kind}" data-val="${encodeURIComponent(x)}" style="margin-left:8px;border:none;background:transparent;cursor:pointer">×</button></li>`).join("") || "<span class=\"muted\">None</span>"; }
+    // small toast helper
+    function toast(msg){
+      let t = document.getElementById('toast');
+      if(!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
+      t.textContent = msg;
+      t.style.cssText = 'position:fixed;right:16px;bottom:16px;background:#222;color:#fff;padding:10px 12px;border-radius:8px;opacity:.95;z-index:9999;';
+      setTimeout(()=> t.remove(), 1800);
+    }
+
+    // --- local time helper (defined early so load() can call it) ---
+    const cityToIana = {
+      'savannah': 'America/New_York',
+      'tampa': 'America/New_York',
+      'jacksonville': 'America/New_York',
+      'miami': 'America/New_York',
+      'atlanta': 'America/New_York',
+      'dallas': 'America/Chicago',
+      'houston': 'America/Chicago',
+      'austin': 'America/Chicago'
+      // extend as needed
+    };
+
+    function guessIanaFromLocation(loc){ if(!loc) return null; const key = (loc||'').toLowerCase(); for(const k of Object.keys(cityToIana)){ if(key && key.length && key.includes(k)) return cityToIana[k]; } return null; }
+
+    function fmtDateForZone(date, tz){ try{ return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: 'numeric', hour12: true, timeZone: tz }).format(date); }catch(e){ console.warn('fmtDateForZone failed', e); return date.toLocaleTimeString(); } }
+
+    let _localTimeInterval = null;
+    function startLocalTime(location){ try{
+        const el = document.getElementById('localTime'); if(!el) return; const tz = guessIanaFromLocation(location) || guessIanaFromLocation(document.getElementById('loc').textContent) || Intl.DateTimeFormat().resolvedOptions().timeZone; function tick(){ const now = new Date(); try{ el.textContent = 'Local time: ' + fmtDateForZone(now, tz) + (tz ? ' ('+tz+')' : ''); }catch(e){ el.textContent = 'Local time: ' + now.toLocaleTimeString(); }
+        }
+        tick(); if(_localTimeInterval) clearInterval(_localTimeInterval); _localTimeInterval = setInterval(tick, 30000);
+    }catch(err){ console.error('startLocalTime error', err); const el = document.getElementById('localTime'); if(el) el.textContent = ''; } }
+
+    async function load(){
+      try{
+        const t = await j(`/api/terminals/${tid}`);
+        document.getElementById('title').textContent = t.name;
+        document.getElementById('loc').textContent = t.location;
+        // start local time display
+        startLocalTime(t.location);
+        document.getElementById('staffList').innerHTML = pills(t.staff, 'staff');
+        document.getElementById('truckList').innerHTML = pills(t.trucks, 'trucks');
+        document.getElementById('trailerList').innerHTML = pills(t.trailers, 'trailers');
+        document.getElementById('counts').textContent =
+          `Staff: ${t.staff.length} · Trucks: ${t.trucks.length} · Trailers: ${t.trailers.length}`;
+      }catch(e){
+        alert('Load failed: ' + String(e).slice(0,200));
+      }
+    }
+
+    async function save(kind, form){
+  const tid = +location.pathname.split('/').pop();
+  const items = csv(form.items.value);
+  try{
+    const updated = await j(`/api/terminals/${tid}`, {
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ [kind]: items })
+    });
+    // Optimistically update the UI from the PATCH response (no second GET)
+    if (kind === 'staff')   document.getElementById('staffList').innerHTML   = pills(updated.staff);
+    if (kind === 'trucks')  document.getElementById('truckList').innerHTML   = pills(updated.trucks);
+    if (kind === 'trailers')document.getElementById('trailerList').innerHTML = pills(updated.trailers);
+    document.getElementById('counts').textContent =
+      `Staff: ${updated.staff.length} · Trucks: ${updated.trucks.length} · Trailers: ${updated.trailers.length}`;
+    form.reset();
+    toast('Saved');
+  }catch(e){
+    alert('Save failed: ' + String(e).slice(0,200));
+  }
+  return false;
+}
+
+    load();
+
+
+
+    // delegated remove handler for pills
+    document.addEventListener('click', async (ev)=>{
+      const btn = ev.target.closest && ev.target.closest('.pill-remove');
+      if(!btn) return;
+      const kind = btn.dataset.kind;
+      const val = decodeURIComponent(btn.dataset.val || '');
+      const ok = await EmatModal.confirm('Remove "' + val + '" from ' + kind + '?');
+      if(!ok) return;
+      try{
+        // animate pill removal
+        const li = btn.closest('li'); if(li){ li.classList.add('pill-removing'); setTimeout(()=> li.remove(), 300); }
+        const updated = await j(`/api/terminals/${tid}/${kind}?name=${encodeURIComponent(val)}`, { method: 'DELETE' });
+        if(updated){
+          document.getElementById('staffList').innerHTML = pills(updated.staff, 'staff');
+          document.getElementById('truckList').innerHTML = pills(updated.trucks, 'trucks');
+          document.getElementById('trailerList').innerHTML = pills(updated.trailers, 'trailers');
+          document.getElementById('counts').textContent = `Staff: ${updated.staff.length} · Trucks: ${updated.trucks.length} · Trailers: ${updated.trailers.length}`;
+        }
+        toast('Removed');
+      }catch(e){ alert('Remove failed: ' + String(e).slice(0,200)); }
+    });
+
+    // Listen for vehicles added elsewhere (other tabs) and update if it belongs to this terminal
+    window.addEventListener('emat:vehicle_added', function(e){
+      try{
+        const info = e.detail;
+        if(!info) return;
+        // if vehicle has a terminal_id matching this page, or location matches, refresh
+        const pageTid = +location.pathname.split('/').pop();
+        if(info.terminal_id && Number(info.terminal_id) === pageTid){
+          // change header to Terminal Fleet and refresh counts
+          document.getElementById('terminalFleetTitle').textContent = 'Terminal Fleet';
+          document.getElementById('terminalFleetNote').textContent = '';
+          // reload terminal data
+          load();
+        }
+      }catch(e){}
+    });
+
+    // Also watch localStorage (for cross-tab fallback)
+    window.addEventListener('storage', function(ev){
+      if(ev.key === 'emat:vehicle_added'){
+        try{ const info = JSON.parse(ev.newValue || '{}'); window.dispatchEvent(new CustomEvent('emat:vehicle_added',{detail:info})); }catch(e){}
+      }
+    });
+  </script>
+  <script src="/assets/auth.js"></script>
+  <script>
+    // ensure header auth computed, then set centerCity to terminal name
+    (async function(){ try{ if(window.EmatAuth) await EmatAuth.applyHeader(); const t = await fetch('/api/terminals/' + tid).then(r=>r.json()).catch(()=>null); if(t && t.name){ const c = document.getElementById('centerCity'); if(c) c.textContent = t.name; } }catch(e){} })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "drivers": [
+    {
+      "name": "Alice Driver",
+      "badge": "777777",
+      "id": 1,
+      "active": true,
+      "points": 10
+    }
+  ],
+  "shifts": [
+    {
+      "id": 1,
+      "driver_id": 1,
+      "start_ts": "2025-10-12T01:33:08.600941",
+      "end_ts": null,
+      "notes": "Started via smoke"
+    }
+  ],
+  "bonuses": [
+    {
+      "id": 1,
+      "driver_id": 1,
+      "ts": "2025-10-12T01:33:14.505094",
+      "amount": 25.5,
+      "notes": "On-time bonus"
+    },
+    {
+      "id": 2,
+      "driver_id": 1,
+      "ts": "2025-10-12T01:38:07.642113",
+      "amount": 555.0,
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "driver_id": 1,
+      "ts": "2025-10-12T02:10:56.175066",
+      "amount": 0.0,
+      "notes": "redeemed: Fuel Card $10 (cost 50 pts)"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Landmark Fleet Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <style>
+    .wrap{max-width:1200px;margin:24px auto;padding:0 16px}
+    .toolbar{display:flex;gap:12px;justify-content:flex-end;margin-bottom:20px}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid #e4e7ec;background:#fff;text-decoration:none}
+    .btn.ghost{background:#fff}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .kicker{font-size:.8rem;color:#8a8f98;margin-bottom:6px}
+    .title{font-weight:700;margin-bottom:6px}
+    .muted{color:#667085}
+    @media (max-width: 960px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 600px){ .grid{grid-template-columns:1fr} .toolbar{justify-content:flex-start;flex-wrap:wrap} }
+  </style>
+</head>
+<body class="soft">
+  <div class="wrap">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+  <h1 style="margin:0">Landmark Fleet Dashboard</h1>
+    <div id="centerCity" class="center-city"></div>
+    <div class="toolbar">
+        <form id="dashSearch" action="/trucks" method="get" style="display:flex;gap:8px;align-items:center">
+          <select name="type" class="search-input" style="width:120px">
+            <option value="trucks">Trucks</option>
+            <option value="trailers">Trailers</option>
+          </select>
+          <input name="q" class="search-input" placeholder="Search trucks or trailers" />
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <a class="btn ghost" href="/map">Live Map</a>
+        <a class="btn ghost" href="/terminals">View Terminals</a>
+        <a class="btn ghost" href="/trucks">View Trucks</a>
+        <a class="btn ghost" href="/trailers">View Trailers</a>
+        <a class="btn ghost" href="/">Back to Dashboard</a>
+        <span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="/map">
+        <div class="kicker">Live</div>
+        <div class="title">Fleet Map</div>
+        <div class="muted">Realtime simulated GPS for all vehicles</div>
+      </a>
+
+      <a class="card" href="/trucks">
+        <div class="kicker">Assets</div>
+        <div class="title">Trucks</div>
+        <div class="muted">Browse all trucks by location</div>
+      </a>
+
+      <a class="card" href="/trailers">
+        <div class="kicker">Assets</div>
+        <div class="title">Trailers</div>
+        <div class="muted">Browse all trailers by location</div>
+      </a>
+
+      <a class="card" href="/terminals">
+        <div class="kicker">Locations</div>
+        <div class="title">Terminals</div>
+        <div class="muted">Browse and manage company hubs</div>
+      </a>
+    </div>
+
+    <div style="margin-top:22px;display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start">
+      <div class="card" style="min-height:260px">
+        <div class="kicker">Analytics</div>
+        <div class="title">Fleet Trends (30 days)</div>
+        <canvas id="fleetChart" width="800" height="320"></canvas>
+      </div>
+
+      <div class="card" style="min-height:260px">
+        <div class="kicker">Summary</div>
+        <div class="title">Latest Metrics</div>
+        <div id="latestMetrics" class="muted" style="margin-top:8px">Loading metrics...</div>
+      </div>
+    </div>
+
+  </div>
+  <script src="/assets/auth.js"></script>
+  <script>EmatAuth.requireAuth(); EmatAuth.applyHeader();</script>
+  <script src="/assets/animate.js"></script>
+  <!-- Chart.js CDN (lightweight, no build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats/summary?days=30', { credentials: 'same-origin' });
+        const j = await res.json();
+        if (!j.ok) throw new Error('no data');
+        const labels = j.labels || [];
+        const s = j.series || {};
+
+        // build chart
+        const ctx = document.getElementById('fleetChart').getContext('2d');
+        const chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'Mileage (mi)', data: s.mileage || [], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.08)', tension: 0.2, yAxisID: 'y'},
+              { label: 'Fuel (L)', data: s.fuel || [], borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.06)', tension: 0.2, yAxisID: 'y1'},
+              { label: 'Avg Delivery (min)', data: s.avg_delivery_time || [], borderColor: '#b91c1c', backgroundColor: 'rgba(185,28,28,0.06)', tension: 0.2, yAxisID: 'y2'},
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: 'top' } },
+            scales: {
+              x: { display: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+              y: { position: 'left', beginAtZero: true, title: { display: true, text: 'Mileage (mi)' } },
+              y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'Fuel (L)' } },
+              y2: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'Avg Delivery (min)' }, offset: true }
+            }
+          }
+        });
+
+        // populate latest metrics
+        const latestIndex = labels.length - 1;
+        const latest = {
+          mileage: (s.mileage && s.mileage[latestIndex]) || 0,
+          fuel: (s.fuel && s.fuel[latestIndex]) || 0,
+          avg_delivery_time: (s.avg_delivery_time && s.avg_delivery_time[latestIndex]) || 0,
+        };
+        document.getElementById('latestMetrics').innerHTML = `Mileage: <strong>${latest.mileage}</strong> mi<br/>Fuel: <strong>${latest.fuel}</strong> L<br/>Avg delivery time: <strong>${latest.avg_delivery_time}</strong> min`;
+
+      } catch (err) {
+        console.warn('stats load failed', err);
+        document.getElementById('latestMetrics').innerText = 'Failed to load metrics.';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', loadStats);
+  </script>
+</body>
+</html>

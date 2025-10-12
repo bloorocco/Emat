@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Driver Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <style>.wrap{max-width:920px;margin:28px auto;padding:12px}.col{display:grid;grid-template-columns:1fr 320px;gap:16px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="brand"><div class="brand-badge">LM</div>Driver Portal</div>
+      <nav class="nav"><span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span></nav>
+    </header>
+
+    <div class="card col">
+      <div>
+        <h2 id="driverName">Driver</h2>
+        <div class="muted" id="driverStatus">Loading...</div>
+
+        <div style="margin-top:12px">
+          <h3>Shifts</h3>
+          <div id="shiftsList" class="muted">Loading shifts...</div>
+          <div style="margin-top:10px">
+            <button id="startShift" class="btn primary">Start Shift</button>
+            <button id="endShift" class="btn ghost">End Shift</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h3>Bonuses</h3>
+          <div id="bonusesList" class="muted">Loading bonuses...</div>
+          <form id="bonusForm" style="display:flex;gap:8px;margin-top:8px">
+            <input id="bonusAmount" placeholder="Amount (USD)" />
+            <input id="bonusNotes" placeholder="Notes (optional)" />
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="kicker">Account</div>
+          <div id="accountBox">...</div>
+          <div style="margin-top:8px"><button id="logoutBtn" class="btn subtle">Sign out</button></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/assets/auth.js"></script>
+  <script src="/assets/drivers.js"></script>
+  <script>
+    // For the driver portal we should not force a redirect to the main dashboard.
+    // Only ensure the header gets applied and initialize the Drivers client.
+    document.addEventListener('DOMContentLoaded', ()=>{ EmatAuth.applyHeader(); Drivers.init(); });
+  </script>
+</body>
+</html>

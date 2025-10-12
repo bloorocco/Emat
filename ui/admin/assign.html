@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Assign · EMat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+</head>
+<body>
+  <header>
+  <div class="brand"><div class="brand-badge">LM</div>Landmark Fleet Dashboard</div>
+  <div id="centerCity" class="center-city"></div>
+    <nav class="nav"><a class="btn ghost" href="/">Dashboard</a><span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span></nav>
+  </header>
+
+  <main class="container">
+    <h2>Assign Vehicles to Terminals</h2>
+    <div class="card">
+      <div style="margin-bottom:10px">
+        <label class="label">Vehicle</label>
+        <select id="vehicleSelect" class="input"></select>
+      </div>
+
+      <div style="margin-bottom:10px">
+        <label class="label">Terminal</label>
+        <select id="terminalSelect" class="input"></select>
+      </div>
+
+      <div class="tools">
+        <button id="assignBtn" class="btn primary">Assign (sets terminal_id=1111)</button>
+      </div>
+
+      <div id="msg" style="margin-top:10px;color:green;display:none"></div>
+    </div>
+  </main>
+
+  <script>
+    async function j(u,o){ const r=await fetch(u,o); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+    async function load(){
+      const vehicles = await j('/api/vehicles');
+      const vs = document.getElementById('vehicleSelect');
+      vs.innerHTML = '';
+      vehicles.forEach(v=>{ const o = document.createElement('option'); o.value=v.id; o.textContent = `${v.name} (${v.type}) — ${v.location || 'no location'}`; vs.appendChild(o); });
+      const terms = await j('/api/terminals');
+      const ts = document.getElementById('terminalSelect'); ts.innerHTML = '';
+      terms.forEach(t=>{ const o = document.createElement('option'); o.value=t.id; o.textContent = `${t.name} — ${t.location}`; ts.appendChild(o); });
+    }
+    document.getElementById('assignBtn').addEventListener('click', async ()=>{
+      const vid = document.getElementById('vehicleSelect').value;
+      const tid = document.getElementById('terminalSelect').value;
+      try{
+        const r = await fetch(`/api/vehicles/${vid}/assign`, { method: 'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ terminal_id: Number(tid) }) });
+        if(!r.ok) throw new Error(await r.text());
+        const body = await r.json();
+        const m = document.getElementById('msg'); m.style.display='block'; m.textContent = 'Assigned. terminal_id set to 1111 (per rule).';
+        setTimeout(()=> m.style.display='none', 2500);
+        await load();
+      }catch(e){ alert('Assign failed: ' + String(e).slice(0,200)); }
+    });
+
+    load();
+  </script>
+</body>
+</html>

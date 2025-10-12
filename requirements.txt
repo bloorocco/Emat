@@ -1,0 +1,8 @@
+fastapi==0.115.4
+pydantic==2.9.2
+# For best websocket support in production/dev, install uvicorn with extras:
+# pip install "uvicorn[standard]"
+uvicorn==0.30.6
+pydantic==2.9.2
+sqlmodel==0.0.9
+SQLAlchemy==2.0.22

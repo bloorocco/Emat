@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Live Map · Landmark Fleet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link href="/assets/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <style>#map{height:calc(100vh - 76px);border-top:1px solid #eee}.leaflet-popup-content-wrapper{border-radius:10px}</style>
+</head>
+<body>
+  <header>
+  <div class="brand"><span class="brand-badge">LM</span> Landmark Fleet Dashboard</div>
+  <div id="centerCity" class="center-city"></div>
+    <nav class="nav">
+      <a class="btn primary" href="/map">Live Map</a>
+      <a class="btn secondary" href="/terminals">Terminals</a>
+      <span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span>
+    </nav>
+      <a class="btn secondary" href="/trailers/">Trailers</a>
+      <a class="btn subtle" href="/">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <div id="map"></div>
+  <div id="drawer" style="position:fixed;right:0;top:64px;height:calc(100vh - 64px);width:360px;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.08);padding:16px;display:none;overflow:auto;z-index:1200">
+    <button id="closeDrawer" style="float:right">Close</button>
+    <h3 id="drawerTitle">Vehicle</h3>
+    <div id="drawerBody"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    const icon = (color='#E53935') => L.divIcon({
+      className:'vehicle-marker',
+      html:`<div style="width:14px;height:14px;border-radius:50%;background:${color};box-shadow:0 0 0 3px rgba(229,57,53,.25)"></div>`,
+      iconSize:[14,14],iconAnchor:[7,7]
+    });
+
+    const map = L.map('map',{zoomControl:true}).setView([30.5,-85.5],5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  // marker storage: id -> leaflet marker
+  const markers = new Map();
+  // use marker cluster group
+  const clusterGroup = L.markerClusterGroup();
+  map.addLayer(clusterGroup);
+
+    function upsertMarker(p){
+      const key = p.vehicle_id;
+      const pos = [p.lat, p.lon];
+      const gps = p.gps_number ? `<br>GPS # ${p.gps_number}` : '';
+      const html = `<b>${p.name}</b><br>${p.type.toUpperCase()} · ${p.location}<br>Plate: ${p.plate}${gps}<br>Speed: ${p.speed.toFixed(0)} mph`;
+      // derive status from p.status (server sets status) or fallback to speed heuristic
+      const status = p.status || (p.speed < 5 ? 'idle' : p.speed < 25 ? 'slow' : 'moving');
+      const color = status === 'idle' ? '#9CA3AF' : status === 'slow' ? '#F59E0B' : '#10B981';
+      const html2 = html + `<br><b>Status:</b> ${status}<br><button class="viewTerminal" data-loc="${p.location}">View Terminal</button>`;
+      if(!markers.has(key)){
+        const m = L.marker(pos,{icon:icon(color)}).bindPopup(html2);
+        m.on('click', ()=> showDrawer(p));
+        markers.set(key, m);
+        clusterGroup.addLayer(m);
+      }else{
+        const m = markers.get(key);
+        m.setLatLng(pos);
+        m.setPopupContent(html2);
+        m.setIcon(icon(color));
+      }
+      updateLegendCounts(p);
+    }
+
+    // legend container
+    const legendEl = (function(){
+      const el = document.createElement('div');
+      el.id = 'legend';
+      el.style.cssText = 'position:fixed;left:12px;top:72px;background:#fff;padding:8px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06);z-index:1200';
+      el.innerHTML = '<div style="font-weight:600;margin-bottom:6px">Status</div><div id="legendCounts" data-idle="0" data-slow="0" data-moving="0">Idle: 0 · Slow: 0 · Moving: 0</div>';
+      document.body.appendChild(el);
+      return el;
+    })();
+
+    function updateLegendCounts(p){
+      const el = document.getElementById('legendCounts');
+      if(!el) return;
+      // simple count accumulation (resets on full reload)
+      const s = p.status || (p.speed < 5 ? 'idle' : p.speed < 25 ? 'slow' : 'moving');
+      const cur = parseInt(el.dataset[s] || '0', 10) + 1;
+      el.dataset[s] = String(cur);
+      el.innerHTML = `Idle: ${el.dataset.idle||0} · Slow: ${el.dataset.slow||0} · Moving: ${el.dataset.moving||0}`;
+    }
+
+    async function initialLoad(){
+      try{
+        const res = await fetch('/api/positions');
+        const data = await res.json();
+        data.forEach(upsertMarker);
+        if(data.length){
+          const group = L.featureGroup([...markers.values()]);
+          map.fitBounds(group.getBounds().pad(0.2));
+        }
+      }catch(e){ console.error(e); }
+    }
+
+    function startWS(){
+      const proto = location.protocol==='https:'?'wss':'ws';
+      const ws = new WebSocket(`${proto}://${location.host}/ws/positions`);
+      ws.onmessage = (evt)=>{
+        try{
+          const msg = JSON.parse(evt.data);
+          if(msg.type==='positions'){ msg.data.forEach(upsertMarker); }
+        }catch(e){ console.error(e); }
+      };
+      ws.onclose = ()=> setTimeout(startWS, 5000);
+    }
+
+    function showDrawer(p){
+      const d = qs('#drawer');
+      const body = qs('#drawerBody');
+      qs('#drawerTitle').textContent = p.name + ' · ' + (p.type||'');
+  body.innerHTML = `<p><b>Location:</b> ${p.location}</p><p><b>Plate:</b> ${p.plate}</p><p><b>Speed:</b> ${p.speed.toFixed(0)} mph</p><p><b>GPS #:</b> ${p.gps_number||'—'}</p><p><a class="btn" href="/terminals?focus_loc=${encodeURIComponent(p.location)}">View Terminal</a></p>`;
+      d.style.display = 'block';
+    }
+    function qs(s){return document.querySelector(s);}
+    qs('#closeDrawer').addEventListener('click', ()=> qs('#drawer').style.display='none');
+
+    setInterval(async ()=>{
+      try{
+        const r = await fetch('/api/positions',{cache:'no-store'});
+        const d = await r.json();
+        d.forEach(upsertMarker);
+      }catch{}
+    }, 5000);
+
+    initialLoad(); startWS();
+  </script>
+  <script src="/assets/auth.js"></script>
+  <script>EmatAuth.requireAuth(); EmatAuth.applyHeader();</script>
+</body>
+</html>

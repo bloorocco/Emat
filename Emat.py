@@ -1,0 +1,110 @@
+from typing import List, Optional
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from terminals_state import Terminal, TerminalCreate, list_all, create, get, replace
+
+router = APIRouter(prefix="/api/terminals", tags=["terminals"])
+
+@router.get("", response_model=List[Terminal])
+def api_list():
+    return list_all()
+
+@router.post("", response_model=Terminal, status_code=201)
+def api_create(payload: TerminalCreate):
+    return create(payload.name, payload.location)
+
+@router.get("/{tid}", response_model=Terminal)
+def api_get(tid: int):
+    t = get(tid)
+    if not t:
+        raise HTTPException(404, "Terminal not found")
+    return t
+
+class AssignPayload(BaseModel):
+    name: Optional[str] = None
+    location: Optional[str] = None
+    staff: Optional[list[str]] = None
+    trucks: Optional[list[str]] = None
+    trailers: Optional[list[str]] = None
+
+@router.patch("/{tid}", response_model=Terminal)
+def api_patch(tid: int, payload: AssignPayload):
+    t = get(tid)
+    if not t:
+        raise HTTPException(404, "Terminal not found")
+    data = t.model_dump()
+    for key in ("name", "location", "staff", "trucks", "trailers"):
+        val = getattr(payload, key)
+        if val is not None:
+            data[key] = val
+    t = Terminal(**data)
+    replace(t)
+    return t
+
+
+@router.delete("/{tid}", status_code=204)
+def api_delete(tid: int):
+    from terminals_state import delete
+    ok = delete(tid)
+    if not ok:
+        raise HTTPException(404, "Terminal not found")
+    return None
+
+
+# append endpoints (add items to lists instead of replacing)
+class ItemsPayload(BaseModel):
+    items: list[str]
+
+
+@router.post("/{tid}/staff", response_model=Terminal)
+def api_add_staff(tid: int, payload: ItemsPayload):
+    from terminals_state import append_items
+    t = append_items(tid, 'staff', payload.items)
+    if not t:
+        raise HTTPException(404, "Terminal not found")
+    return t
+
+
+@router.post("/{tid}/trucks", response_model=Terminal)
+def api_add_trucks(tid: int, payload: ItemsPayload):
+    from terminals_state import append_items
+    t = append_items(tid, 'trucks', payload.items)
+    if not t:
+        raise HTTPException(404, "Terminal not found")
+    return t
+
+
+@router.post("/{tid}/trailers", response_model=Terminal)
+def api_add_trailers(tid: int, payload: ItemsPayload):
+    from terminals_state import append_items
+    t = append_items(tid, 'trailers', payload.items)
+    if not t:
+        raise HTTPException(404, "Terminal not found")
+    return t
+
+
+@router.delete("/{tid}/staff", response_model=Terminal)
+def api_remove_staff(tid: int, name: str):
+    from terminals_state import remove_item
+    t = remove_item(tid, 'staff', name)
+    if not t:
+        raise HTTPException(404, "Terminal or staff item not found")
+    return t
+
+
+@router.delete("/{tid}/trucks", response_model=Terminal)
+def api_remove_trucks(tid: int, name: str):
+    from terminals_state import remove_item
+    t = remove_item(tid, 'trucks', name)
+    if not t:
+        raise HTTPException(404, "Terminal or truck not found")
+    return t
+
+
+@router.delete("/{tid}/trailers", response_model=Terminal)
+def api_remove_trailers(tid: int, name: str):
+    from terminals_state import remove_item
+    t = remove_item(tid, 'trailers', name)
+    if not t:
+        raise HTTPException(404, "Terminal or trailer not found")
+    return t

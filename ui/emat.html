@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Login · EMat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header>
+  <div class="brand"><div class="brand-badge">LM</div>Landmark Fleet Dashboard</div>
+    <nav class="nav"><a class="btn ghost" href="/">Back to Dashboard</a><span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span></nav>
+  </header>
+
+  <main class="container">
+    <div class="card" style="max-width:480px;margin:64px auto;padding:22px">
+      <h2 style="margin:0 0 6px">Sign in</h2>
+      <div class="muted" style="margin-bottom:12px">Enter a 6-character code to access the fleet.</div>
+
+      <div style="margin-bottom:10px">
+        <div class="label">Login type</div>
+        <select id="loginType" class="input">
+          <option value="admin">AS Login (Admin)</option>
+          <option value="terminal">Terminal Login</option>
+          <option value="driver">Driver Login</option>
+        </select>
+      </div>
+
+      <div id="terminalRow" style="margin-bottom:10px">
+        <div class="label">Terminal</div>
+        <select id="terminalSelect" class="input"></select>
+      </div>
+
+      <div>
+        <div class="label">6-character code</div>
+        <input id="code" class="input" placeholder="XXXXXX" maxlength="6" />
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="loginBtn" class="btn primary">Sign in</button>
+        <a class="btn ghost" href="/">Cancel</a>
+      </div>
+
+      <div id="err" style="color:#b91c1c;margin-top:8px;display:none"></div>
+    </div>
+  </main>
+
+  <script src="/assets/auth.js"></script>
+  <script>
+    const sel = document.getElementById('terminalSelect');
+    (async ()=>{
+      const cfg = await EmatAuth.fetchConfig();
+      (cfg.terminals||[]).forEach(t=>{ const o = document.createElement('option'); o.value=t; o.textContent=t; sel.appendChild(o); });
+    })();
+    const loginType = document.getElementById('loginType');
+    loginType.addEventListener('change', ()=>{
+      document.getElementById('terminalRow').style.display = loginType.value === 'terminal' ? '' : 'none';
+    });
+    // init
+    loginType.dispatchEvent(new Event('change'));
+
+    document.getElementById('loginBtn').addEventListener('click', async ()=>{
+      const kind = loginType.value;
+      const term = document.getElementById('terminalSelect').value;
+      const code = document.getElementById('code').value.trim();
+      // basic validation for 6-char code
+      if(!code || code.length !== 6){ document.getElementById('err').style.display='block'; document.getElementById('err').textContent = 'Please enter a 6-character code.'; return; }
+
+      if(kind === 'driver'){
+        try{
+          const r = await fetch('/api/drivers/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ badge: code }), credentials: 'same-origin' });
+          const j = await r.json().catch(()=>({}));
+          if(!r.ok || !j.ok){ document.getElementById('err').style.display='block'; document.getElementById('err').textContent = j.error || 'Login failed'; return; }
+          location.href = '/drivers/portal.html';
+          return;
+        }catch(e){ document.getElementById('err').style.display='block'; document.getElementById('err').textContent = 'Login failed'; return; }
+      }
+
+      // fallback for admin/terminal
+      const res = await EmatAuth.login(kind, term, code);
+      if(res.ok){
+        if(kind === 'admin'){ location.href = '/'; return; }
+        try{
+          const terms = await fetch('/api/terminals').then(r=>r.json()).catch(()=>[]);
+          const match = (terms||[]).find(t => ((t.name||'').toLowerCase() === (term||'').toLowerCase() || (t.location||'').toLowerCase().includes((term||'').toLowerCase())));
+          if(match && match.id){ location.href = '/terminals/' + match.id; return; }
+        }catch(e){}
+        location.href = '/terminals';
+      } else { document.getElementById('err').style.display='block'; document.getElementById('err').textContent = res.error; }
+    });
+  </script>
+</body>
+</html>

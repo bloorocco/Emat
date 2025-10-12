@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "type": "truck",
+    "location": "Savannah",
+    "name": "Truck - SAV 1",
+    "plate": "SAV-100",
+    "notes": "Box truck"
+  },
+  {
+    "id": 2,
+    "type": "truck",
+    "location": "Tampa",
+    "name": "Truck - TPA 2",
+    "plate": "TPA-204",
+    "notes": "Flatbed"
+  },
+  {
+    "id": 3,
+    "type": "truck",
+    "location": "Angleton",
+    "name": "Truck - ANG 3",
+    "plate": "ANG-310",
+    "notes": "Reefer"
+  },
+  {
+    "id": 4,
+    "type": "trailer",
+    "location": "Savannah",
+    "name": "Trailer - SAV A",
+    "plate": "SAV-T01",
+    "notes": "53ft"
+  },
+  {
+    "id": 5,
+    "type": "trailer",
+    "location": "Tampa",
+    "name": "Trailer - TPA B",
+    "plate": "TPA-T22",
+    "notes": "40ft"
+  },
+  {
+    "id": 6,
+    "type": "trailer",
+    "location": "Angleton",
+    "name": "Trailer - ANG C",
+    "plate": "ANG-T33",
+    "notes": "Dry van"
+  },
+  {
+    "id": 7,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Truck - DAL X",
+    "plate": "DAL-999",
+    "notes": "Test",
+    "gps_number": ""
+  },
+  {
+    "id": 8,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Truck - DAL Y",
+    "plate": "DAL-998",
+    "notes": "Test2",
+    "gps_number": ""
+  },
+  {
+    "id": 9,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Unit X",
+    "plate": "PX",
+    "notes": "",
+    "gps_number": "",
+    "terminal_id": 17
+  },
+  {
+    "id": 10,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Unit X",
+    "plate": "PX",
+    "notes": "",
+    "gps_number": "",
+    "terminal_id": 18
+  },
+  {
+    "id": 11,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Test Truck - From Terminal",
+    "plate": "T-123",
+    "notes": "added via test",
+    "gps_number": "",
+    "terminal_id": null
+  },
+  {
+    "id": 12,
+    "type": "truck",
+    "location": "Dallas",
+    "name": "Terminal UI Test",
+    "plate": "UI-1",
+    "notes": "via UI test",
+    "gps_number": "",
+    "terminal_id": null
+  },
+  {
+    "id": 13,
+    "type": "truck",
+    "location": "Savannah",
+    "name": "Live Add Test",
+    "plate": "LAT-1",
+    "notes": "",
+    "vin_number": "VIN-TEST-1",
+    "gps_number": "",
+    "in_service": true,
+    "terminal_id": null
+  }
+]

@@ -1,0 +1,66 @@
+INFO:     Started server process [17734]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60662 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60663 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60663 - "GET /api/terminals?t=1760062695977 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60664 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60664 - "GET /api/terminals?t=1760062738859 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "GET /api/terminals/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "DELETE /api/terminals/7 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:60673 - "GET /api/terminals?t=1760062764891 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "GET /api/terminals/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "DELETE /api/terminals/6 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:60673 - "GET /api/terminals?t=1760062768756 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60676 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60676 - "GET /api/terminals?t=1760062790341 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60678 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60678 - "GET /api/terminals?t=1760062807841 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60679 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60679 - "GET /api/terminals?t=1760062830679 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60684 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60684 - "GET /api/terminals?t=1760062845008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60685 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60685 - "GET /api/terminals?t=1760062860058 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60687 - "POST /api/terminals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60687 - "GET /api/terminals?t=1760062911093 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60691 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60691 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60691 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60696 - "GET /assets/styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60696 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60696 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60697 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60697 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /api/terminals?t=1760063220613 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60698 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60698 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60738 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60738 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60738 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60739 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60739 - "GET /map/ HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60739 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 60744) - "WebSocket /ws/positions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:60762 - "DELETE /api/terminals/7/staff?name=Alice HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60765 - "GET /api/terminals/7 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60774 - "DELETE /api/terminals/5/staff?name=Joe%20Tucker HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60778 - "GET /api/terminals/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60799 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60799 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60799 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60799 - "GET /map/ HTTP/1.1" 304 Not Modified
+INFO:     ('127.0.0.1', 60801) - "WebSocket /ws/positions" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60799 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:60799 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:60799 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)

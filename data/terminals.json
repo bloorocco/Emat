@@ -1,0 +1,120 @@
+[
+  {
+    "name": "Dallas Terminal",
+    "location": "Dallas, Texas",
+    "id": 5,
+    "staff": [
+      "Randy Trusty"
+    ],
+    "trucks": [
+      "Truck - DAL Y"
+    ],
+    "trailers": []
+  },
+  {
+    "name": "Tampa Terminal",
+    "location": "Tampa, FL",
+    "id": 8,
+    "staff": [
+      "Joe Tucker"
+    ],
+    "trucks": [
+      "8678687678"
+    ],
+    "trailers": []
+  },
+  {
+    "name": "Houston Terminal",
+    "location": "Houston, TX",
+    "id": 9,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Savannah Terminal",
+    "location": "Savannah,GA",
+    "id": 10,
+    "staff": [],
+    "trucks": [
+      "Live Add Test"
+    ],
+    "trailers": []
+  },
+  {
+    "name": "Jacksonville Terminal",
+    "location": "Jacksonville, FL",
+    "id": 11,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Miami Terminal",
+    "location": "Miami, FL",
+    "id": 12,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Austin Terminal",
+    "location": "Austin, TX",
+    "id": 13,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Atlanta Terminal",
+    "location": "Atlanta, GA",
+    "id": 14,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "CLI Created",
+    "location": "Austin",
+    "id": 15,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Test T",
+    "location": "TestCity",
+    "id": 16,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  },
+  {
+    "name": "Test T",
+    "location": "Dallas",
+    "id": 17,
+    "staff": [],
+    "trucks": [
+      "Unit X"
+    ],
+    "trailers": []
+  },
+  {
+    "name": "Test T",
+    "location": "Dallas",
+    "id": 18,
+    "staff": [],
+    "trucks": [
+      "Unit X"
+    ],
+    "trailers": []
+  },
+  {
+    "name": "Test T1",
+    "location": "Test City",
+    "id": 19,
+    "staff": [],
+    "trucks": [],
+    "trailers": []
+  }
+]

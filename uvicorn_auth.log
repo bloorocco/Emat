@@ -1,0 +1,42 @@
+INFO:     Started server process [23191]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61498 - "POST /api/terminals/10/staff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61580 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61580 - "GET /assets/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61581 - "GET /assets/auth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61581 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61584 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+ERROR:    Traceback (most recent call last):
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 218, in _sim_loop
+    payload = {"type": "positions", "data": list(_positions.values())}
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/tasks.py", line 654, in sleep
+    return await future
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 700, in lifespan
+    await receive()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 182, in __aexit__
+    await self.gen.__anext__()
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 138, in merged_lifespan
+    yield {**(maybe_nested_state or {}), **(maybe_original_state or {})}
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 182, in __aexit__
+    await self.gen.__anext__()
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 138, in merged_lifespan
+    yield {**(maybe_nested_state or {}), **(maybe_original_state or {})}
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 572, in __aexit__
+    await self._router.shutdown()
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 680, in shutdown
+    await handler()
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 247, in _shutdown
+    await asyncio.sleep(60)
+asyncio.exceptions.CancelledError
+
+ERROR:    Application shutdown failed. Exiting.
+INFO:     Finished server process [23191]

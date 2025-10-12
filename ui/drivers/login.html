@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Driver Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <style>.wrap{max-width:820px;margin:28px auto;padding:12px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="brand"><div class="brand-badge">LM</div>Driver Portal</div>
+      <nav class="nav"><a class="btn subtle" href="/">Back to Dashboard</a><span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span></nav>
+    </header>
+
+    <div class="card" style="max-width:540px;margin:18px auto;padding:20px">
+      <h2>Driver Login</h2>
+      <p class="muted">Enter your badge number to sign in.</p>
+      <form id="driverLogin" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <input id="badge" name="badge" placeholder="Badge number (e.g., D123)" />
+        <button class="btn primary" type="submit">Sign In</button>
+      </form>
+      <div id="loginMsg" style="margin-top:8px;color:#b91c1c"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;color:var(--muted)">If you don't have a badge, ask your terminal admin to create one.</div>
+  </div>
+
+  <script src="/assets/auth.js"></script>
+  <script src="/assets/drivers.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{ EmatAuth.applyHeader(); });
+    document.getElementById('driverLogin').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const badge = document.getElementById('badge').value.trim();
+      const msg = document.getElementById('loginMsg'); msg.textContent = '';
+      if(!badge){ msg.textContent = 'Badge required'; return; }
+      try{
+        const r = await fetch('/api/drivers/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ badge }), credentials: 'same-origin' });
+        const j = await r.json();
+        if(!r.ok || !j.ok){ msg.textContent = j.error || 'Login failed'; return; }
+        // redirect to portal
+        window.location = '/drivers/portal.html';
+      }catch(err){ msg.textContent = 'Login failed'; }
+    });
+  </script>
+</body>
+</html>

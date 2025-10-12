@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Landmark - Terminals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link href="/assets/styles.css" rel="stylesheet">
+  <style>
+    .wrap{max-width:1200px;margin:24px auto;padding:0 16px}
+    .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .toolbar{display:flex;gap:10px}
+    .btn{padding:9px 12px;border-radius:10px;border:1px solid #e4e7ec;background:#fff;text-decoration:none}
+    .btn.ghost{background:#fff}
+    .layout{display:grid;grid-template-columns:360px 1fr;gap:16px}
+    .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .muted{color:#667085}
+    .list{display:flex;flex-direction:column;gap:12px}
+    .item{border:1px solid #eef2f7;border-radius:12px;padding:12px;cursor:pointer}
+    .item:hover{background:#f9fafb}
+    .item .title{font-weight:600}
+    .kicker{font-size:.8rem;color:#8a8f98;margin-bottom:6px}
+    .inline{display:flex;gap:8px;flex-wrap:wrap}
+    input{padding:9px 12px;border:1px solid #e4e7ec;border-radius:10px}
+    button{padding:9px 12px;border-radius:10px;border:1px solid #e4e7ec;background:#f9fafb;cursor:pointer}
+    button.primary{background:#ef4444;color:#fff;border-color:#ef4444}
+    .empty{color:#94a3b8}
+    .section{margin-top:16px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f2f4f7;border:1px solid #e5e7eb;margin-right:8px}
+  </style>
+</head>
+<body class="soft">
+  <header>
+  <div class="brand"><div class="brand-badge">LM</div>Landmark Fleet Dashboard</div>
+  <div id="centerCity" class="center-city"></div>
+    <nav class="nav">
+      <a class="btn primary" href="/map">Live Map</a>
+      <a class="btn secondary" href="/trucks">Trucks</a>
+      <a class="btn secondary" href="/trailers">Trailers</a>
+      <a class="btn secondary" href="/terminals">Terminals</a>
+      <a class="btn subtle" href="/">Back to Dashboard</a>
+      <span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <h1 style="margin:0">Terminals</h1>
+      <div class="tools">
+        <a class="btn ghost" href="/">Dashboard</a>
+        <a class="btn ghost" href="/trucks">Trucks</a>
+        <a class="btn ghost" href="/trailers">Trailers</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: create + list -->
+      <div class="card admin-only">
+        <h3>Create Terminal</h3>
+        <form id="createForm" class="inline">
+          <input id="name" placeholder="Name (e.g., Dallas Terminal)" required />
+          <input id="location" placeholder="Location (city, state)" required />
+          <button id="createBtn" class="primary" type="submit">Create</button>
+        </form>
+        <div id="list" class="list" style="margin-top:12px"></div>
+      </div>
+
+      <!-- RIGHT: detail panel -->
+      <div id="detail" class="card">
+        <div id="placeholder" class="empty">Select a terminal to view and edit details.</div>
+        <div id="detailBody" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="kicker" id="d_loc"></div>
+              <h2 style="margin:0" id="d_title"></h2>
+              <div style="margin-top:8px"><button id="editBtn" style="margin-right:8px">Edit</button></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div class="muted" id="counts"></div>
+              <button id="removeBtn" style="display:none;background:#fff;border:1px solid #f3caca;padding:8px 10px;border-radius:8px;color:#b91c1c;">Remove</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>People</h3>
+            <div id="staffList" class="empty">None</div>
+            <form class="inline" id="f_staff">
+              <input name="items" placeholder="Add staff (comma-separated)" />
+              <button class="primary">Save Staff</button>
+            </form>
+          </div>
+
+          <div class="section">
+            <h3>Trucks</h3>
+            <div id="truckList" class="empty">None</div>
+            <form class="inline" id="f_trucks">
+              <input name="items" placeholder="Add trucks (comma-separated)" />
+              <button class="primary">Save Trucks</button>
+            </form>
+          </div>
+
+          <div class="section">
+            <h3>Trailers</h3>
+            <div id="trailerList" class="empty">None</div>
+            <form class="inline" id="f_trailers">
+              <input name="items" placeholder="Add trailers (comma-separated)" />
+              <button class="primary">Save Trailers</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div> <!-- /layout -->
+  </main>
+
+  <footer style="text-align:center;padding:18px 8px;color:#6b7280;font-size:13px">
+    <div class="container">
+      <div class="footer-note">EMat demo • Simple JSON persistence • Not for production</div>
+    </div>
+  </footer>
+
+  <script>
+    // --- helpers ---
+  async function j(u,o){ const r=await fetch(u,o); if(!r.ok) throw new Error(await r.text()); if(r.status===204) return null; const text = await r.text(); return text ? JSON.parse(text) : null; }
+    const qs = s => document.querySelector(s);
+    const csv = v => (v||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const pills = (arr, kind) => arr.length ? arr.map(x=>`<span class="pill">${x} <button class="pill-remove" data-kind="${kind}" data-val="${encodeURIComponent(x)}" style="margin-left:8px;border:none;background:transparent;cursor:pointer">×</button></span>`).join('') : '<span class="empty">None</span>';
+
+    // small toast helper
+    function toast(msg){
+      let t = document.getElementById('toast');
+      if(!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
+      t.textContent = msg;
+      t.style.cssText = 'position:fixed;right:16px;bottom:16px;background:#222;color:#fff;padding:10px 12px;border-radius:8px;opacity:.95;z-index:9999;';
+      setTimeout(()=> t.remove(), 1800);
+    }
+    let currentId = null;
+
+    function renderList(items){
+      const list = qs('#list');
+      if(!items.length){ list.innerHTML = '<div class="empty">No terminals yet. Create one above.</div>'; return; }
+      list.innerHTML = '';
+      for(const t of items){
+        list.appendChild(makeListItem(t));
+      }
+    }
+
+    function makeListItem(t){
+      const el = document.createElement('div');
+      el.className = 'terminal-mini';
+      el.dataset.id = t.id;
+      const initials = (t.name||'').split(/\s+/).map(x=>x[0]||'').slice(0,2).join('').toUpperCase();
+      el.innerHTML = `
+        <div class="badge">${initials || 'T'}</div>
+        <div class="meta">
+          <div class="name">${t.name}</div>
+          <div class="loc">${t.location}</div>
+          ${t.contact ? `<div class="contact">Contact: ${t.contact}</div>` : ''}
+        </div>
+        <div class="counts">Staff: ${t.staff.length}<br>Trucks: ${t.trucks.length} · Trailers: ${t.trailers.length}</div>
+      `;
+      el.addEventListener('click', ()=> openDetail(+el.dataset.id));
+      return el;
+    }
+
+    function renderDetail(t){
+      currentId = t.id;
+      qs('#placeholder').style.display = 'none';
+      qs('#detailBody').style.display = 'block';
+      qs('#d_title').textContent = t.name;
+      qs('#d_loc').textContent   = t.location;
+  qs('#staffList').innerHTML   = pills(t.staff, 'staff');
+  qs('#truckList').innerHTML   = pills(t.trucks, 'trucks');
+  qs('#trailerList').innerHTML = pills(t.trailers, 'trailers');
+      qs('#counts').textContent = `Staff: ${t.staff.length} · Trucks: ${t.trucks.length} · Trailers: ${t.trailers.length}`;
+      // show remove button, attach edit handler, and autofocus staff input
+      const rb = qs('#removeBtn'); if(rb){ rb.style.display = ''; rb.dataset.id = t.id; rb.onclick = async ()=>{
+        if(!currentId) return; if(!confirm('Remove this terminal?')) return;
+        try{ await j('/api/terminals/'+currentId, { method: 'DELETE' }); toast('Removed'); currentId = null; qs('#detailBody').style.display = 'none'; qs('#placeholder').style.display = 'block'; await loadList(); }catch(e){ alert('Remove failed: ' + String(e).slice(0,200)); }
+      }; }
+      const eb = qs('#editBtn'); if(eb){ eb.onclick = ()=> showEdit(t); }
+      setTimeout(()=>{ const el = qs('#f_staff input[name="items"]'); if(el) el.focus(); }, 80);
+    }
+
+      // delegated handler for pill remove buttons
+      document.addEventListener('click', async (e)=>{
+        const btn = e.target.closest && e.target.closest('.pill-remove');
+        if(!btn) return;
+        const kind = btn.dataset.kind;
+        const val = decodeURIComponent(btn.dataset.val || '');
+        if(!currentId) return;
+        try{
+          const ok = await EmatModal.confirm('Remove "' + val + '" from ' + kind + '?');
+          if(!ok) return;
+          // animate pill removal
+          const pill = btn.closest('.pill'); if(pill){ pill.classList.add('pill-removing'); setTimeout(()=> pill.remove(), 300); }
+          const url = `/api/terminals/${currentId}/${kind}?name=${encodeURIComponent(val)}`;
+          const updated = await j(url, { method: 'DELETE' });
+          if(updated) renderDetail(updated);
+          toast('Removed');
+        }catch(err){ alert('Remove failed: ' + String(err).slice(0,200)); }
+      });
+
+    function showEdit(t){
+      const name = prompt('Name', t.name);
+      if(name===null) return; // cancelled
+      const location = prompt('Location', t.location);
+      if(location===null) return;
+      (async ()=>{
+        try{
+          const updated = await j(`/api/terminals/${t.id}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, location }) });
+          if(updated) renderDetail(updated);
+          loadList();
+          toast('Updated');
+        }catch(e){ alert('Update failed: '+String(e).slice(0,200)); }
+      })();
+    }
+
+    async function loadList(){
+      const items = await j('/api/terminals?t=' + Date.now()); // cache-bust like Trucks
+      renderList(items);
+      if(currentId){
+        const t = items.find(x => x.id == currentId);
+        if(t) renderDetail(t);
+      }
+      return items;
+    }
+
+    async function openDetail(id){
+      try{ renderDetail(await j(`/api/terminals/${id}`)); }
+      catch(e){ alert('Load failed: ' + String(e).slice(0,200)); }
+    }
+
+    // create (same pattern Trucks uses)
+    qs('#createForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = qs('#name').value.trim();
+      const location = qs('#location').value.trim();
+      if(name.length<2 || location.length<2){ alert('Name and Location must be at least 2 chars.'); return; }
+      const btn = qs('#createBtn');
+      try{
+        btn.disabled = true; btn.textContent = 'Creating...';
+        const created = await j('/api/terminals', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ name, location })
+        });
+        // set current and refresh the list (await to avoid races)
+        currentId = created.id;
+        await loadList();
+        // find and highlight the created item in the refreshed list
+        const listEl = qs('#list');
+        const newItem = listEl.querySelector('.item[data-id="'+created.id+'"]');
+        if(newItem){ newItem.style.background = '#eef6ff'; newItem.scrollIntoView({behavior:'smooth'}); setTimeout(()=> newItem.style.background = '', 900); }
+        // show detail using the returned object
+        renderDetail(created);
+        toast('Terminal created');
+        e.target.reset();
+      }catch(err){
+        alert('Create failed: ' + String(err).slice(0,200));
+      }finally{
+        btn.disabled = false; btn.textContent = 'Create';
+        // focus the staff input for quick editing
+        setTimeout(()=>{ const el = qs('#f_staff input[name="items"]'); if(el) el.focus(); }, 120);
+      }
+    });
+
+    // inline saves (PATCH + update from response; then refresh list counts)
+    async function append(kind, items){
+      const ep = `/api/terminals/${currentId}/${kind}`;
+      const updated = await j(ep, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ items }) });
+      renderDetail(updated);
+      await loadList(); // keep left counts in sync
+      toast('Saved');
+    }
+
+    qs('#f_staff').addEventListener('submit', async (e)=>{ e.preventDefault(); const items = csv(e.target.items.value); if(!items.length) return; await append('staff', items); e.target.reset(); });
+    qs('#f_trucks').addEventListener('submit', async (e)=>{ e.preventDefault(); const items = csv(e.target.items.value); if(!items.length) return; await append('trucks', items); e.target.reset(); });
+    qs('#f_trailers').addEventListener('submit', async (e)=>{ e.preventDefault(); const items = csv(e.target.items.value); if(!items.length) return; await append('trailers', items); e.target.reset(); });
+
+    // init
+    (async ()=>{
+      const items = await loadList();
+      // if map forwarded a focus location, open the first matching terminal
+      const params = new URLSearchParams(location.search);
+      const focus = params.get('focus_loc');
+      if(focus){
+        const found = items.find(x => x.location === focus);
+        if(found) openDetail(found.id);
+      }
+
+      // If the user is a terminal user, replace the placeholder with a
+      // dropdown that shows the user's terminal location and five blank
+      // options (to be filled in later). Always render the dropdown for
+      // terminal users even if we can't find an exact terminal match.
+      try{
+        const who = await fetch('/api/auth/whoami').then(r=>r.json()).catch(()=>null);
+        if(who && who.ok && who.role === 'terminal' && who.terminal){
+          const termName = who.terminal;
+          const found = items.find(x => (x.name||'').toLowerCase().includes(termName.toLowerCase()) || (x.location||'').toLowerCase().includes(termName.toLowerCase()));
+          const placeholder = qs('#placeholder');
+          if(placeholder){
+            // build a simple fancy dropdown (first option is the terminal or name, then 5 blank options)
+            placeholder.innerHTML = `\n              <div style="display:flex;flex-direction:column;gap:8px">\n                <label style=\"font-weight:700;margin-bottom:6px\">Terminal</label>\n                <select id=\"terminalSelector\" class=\"input\" style=\"max-width:520px;padding:10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.06);\"></select>\n              </div>`;
+            const sel = placeholder.querySelector('#terminalSelector');
+            const first = document.createElement('option');
+            first.value = found ? found.id : '';
+            first.textContent = found ? `${found.name} — ${found.location}` : termName;
+            sel.appendChild(first);
+            for(let i=0;i<5;i++){ const o = document.createElement('option'); o.value = ''; o.textContent = ''; sel.appendChild(o); }
+            sel.addEventListener('change', ()=>{ const v = sel.value; if(v) openDetail(Number(v)); });
+          }
+        }
+      }catch(e){ /* ignore */ }
+    })();
+
+    // remove handler is attached during renderDetail so it always uses the current id
+  </script>
+  <script src="/assets/modal.js"></script>
+  <script src="/assets/animate.js"></script>
+  <script src="/assets/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{ EmatAuth.requireAuth(); EmatAuth.applyHeader(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Trailers · Landmark Fleet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{ if(localStorage.getItem('emat_night')==='1')document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }catch(e){} </script>
+  <link href="/assets/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <div class="brand"><span class="brand-badge">LM</span> Landmark Fleet Dashboard</div>
+  <div id="centerCity" class="center-city"></div>
+    <nav class="nav">
+      <a class="btn primary" href="/map">Live Map</a>
+      <a class="btn secondary" href="/terminals">Terminals</a>
+      <a class="btn secondary" href="/trucks/">Trucks</a>
+      <a class="btn subtle" href="/">Back to Dashboard</a>
+      <span id="night-indicator" style="margin-left:8px;color:var(--muted);font-size:12px"></span>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="btn primary" data-tab="list">List</button>
+      <button class="btn" data-tab="add">Add Trailer</button>
+      <button class="btn" id="countPill">0 trailers</button>
+      <button class="btn" id="exportCsvBtn">Export CSV</button>
+    </div>
+
+    <div class="tools" id="fleetLocations">
+      <button class="btn primary" data-loc="All">All</button>
+      <button class="btn" data-loc="Savannah">Savannah</button>
+      <button class="btn" data-loc="Tampa">Tampa</button>
+      <button class="btn" data-loc="Dallas">Dallas</button>
+      <button class="btn" data-loc="Austin">Austin</button>
+      <button class="btn" data-loc="Houston">Houston</button>
+      <button class="btn" data-loc="Jacksonville">Jacksonville</button>
+      <button class="btn" data-loc="Miami">Miami</button>
+      <button class="btn" data-loc="Atlanta">Atlanta</button>
+    </div>
+
+    <!-- List view -->
+    <section class="view" data-view="list">
+      <div id="fleetList" class="grid" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- Add view -->
+    <section class="view" data-view="add">
+      <form id="addForm" class="card" style="max-width:760px">
+        <div class="form-grid">
+          <div>
+            <div class="label">Name</div>
+            <input class="input" name="name" placeholder="Trailer - TPA D" required>
+          </div>
+          <div>
+            <div class="label">Plate</div>
+            <input class="input" name="plate" placeholder="TPA-T45" required>
+          </div>
+          <div>
+            <div class="label">Assign to Terminal</div>
+            <select name="terminal_id" class="input" required></select>
+          </div>
+          <div>
+            <div class="label">Notes</div>
+            <input class="input" name="notes" placeholder="53ft dry van">
+          </div>
+        </div>
+        <div class="tools">
+          <button class="btn primary" type="submit">Save Trailer</button>
+            <a class="btn ghost" href="/trailers/">Cancel</a>
+            <a id="createdLink" style="display:none;margin-left:8px" class="btn" href="#">Open Assigned Terminal</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="/assets/auth.js"></script>
+  <script>EmatAuth.requireAuth(); EmatAuth.applyHeader();</script>
+  <script>
+    (async function(){
+      try{
+        const w = await fetch('/api/auth/whoami', {credentials:'same-origin'}).then(r=>r.json()).catch(()=>null);
+        if(w && w.ok && w.role === 'terminal'){
+          const form = document.getElementById('addForm');
+          if(!form) return;
+          const sel = form.querySelector('select[name="terminal_id"]');
+          const label = document.createElement('div'); label.className='label muted'; label.textContent = 'Assigned to: ' + w.terminal;
+          if(sel) sel.parentNode.insertBefore(label, sel);
+          if(sel) { sel.style.display = 'none'; sel.disabled = true; }
+          try{
+            const terms = await fetch('/api/terminals', {credentials:'same-origin'}).then(r=>r.json()).catch(()=>[]);
+            const termName = (w.terminal||'').toLowerCase();
+            const match = (terms||[]).find(t => (t.location||'').toLowerCase().includes(termName) || (t.name||'').toLowerCase().includes(termName));
+            const hid = document.createElement('input'); hid.type='hidden'; hid.name='terminal_id';
+            if(match){ hid.value = String(match.id); label.textContent += ' ('+match.name+')'; }
+            form.appendChild(hid);
+          }catch(e){ const hid = document.createElement('input'); hid.type='hidden'; hid.name='terminal_id'; hid.value=''; form.appendChild(hid); }
+        }
+      }catch(e){}
+    })();
+  </script>
+  <script src="/assets/app.js"></script>
+  <script>window.renderFleetPage('trailer');</script>
+</body>
+</html>

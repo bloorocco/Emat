@@ -1,0 +1,28 @@
+{
+  "actions": [
+    {
+      "id": 1,
+      "action": "on_time_delivery",
+      "points": 10
+    },
+    {
+      "id": 2,
+      "action": "no_incident_day",
+      "points": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": 1,
+      "name": "Fuel Card $10",
+      "cost": 50,
+      "description": "Redeem 50 points for a $10 fuel card"
+    },
+    {
+      "id": 2,
+      "name": "Lunch Voucher",
+      "cost": 30,
+      "description": "Redeem 30 points for a meal voucher"
+    }
+  ]
+}

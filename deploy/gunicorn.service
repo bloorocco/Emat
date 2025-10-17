@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve EMAT
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/emat
+Environment="PATH=/srv/emat/.venv/bin"
+ExecStart=/srv/emat/.venv/bin/gunicorn -k uvicorn.workers.UvicornWorker app:app --bind 0.0.0.0:8000 --workers 3 --timeout 120
+
+[Install]
+WantedBy=multi-user.target

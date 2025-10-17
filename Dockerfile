@@ -5,7 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 # Allow the container runtime to set PORT (platforms like Render/Fly/Railway set $PORT)
-ENV PORT=8788
-EXPOSE 8788
-# Use shell form so the $PORT env var is expanded at runtime. Default to 8788 if not provided.
-CMD sh -c "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8788}"
+ENV PORT=8000
+EXPOSE 8000
+# Run with Gunicorn using Uvicorn worker class for concurrency
+CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "app:app", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]

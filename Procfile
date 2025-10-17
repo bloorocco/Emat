@@ -1,1 +1,1 @@
-web: uvicorn app:app --host 0.0.0.0 --port ${PORT:-8788}
+web: gunicorn -k uvicorn.workers.UvicornWorker main:app --bind 0.0.0.0:$PORT --workers 3

@@ -1,8 +1,15 @@
 fastapi==0.115.4
-pydantic==2.9.2
+# Use pydantic 1.x for compatibility with sqlmodel 0.0.9
+pydantic==1.10.12
 # For best websocket support in production/dev, install uvicorn with extras:
 # pip install "uvicorn[standard]"
 uvicorn==0.30.6
-pydantic==2.9.2
 sqlmodel==0.0.9
-SQLAlchemy==2.0.22
+# sqlmodel 0.0.9 requires SQLAlchemy < 2.0.0; pin a compatible 1.4.x release
+SQLAlchemy==1.4.47
+
+# Production WSGI/ASGI server
+gunicorn==23.0.0
+
+# Optional: install uvicorn with extras for better performance (uvloop, httptools)
+# pip install "uvicorn[standard]"

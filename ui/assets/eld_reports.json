@@ -1,0 +1,29 @@
+[
+  {
+    "device_id": "eld-1",
+    "vehicle_id": 1,
+    "lat": 27.95,
+    "lon": -82.45,
+    "speed": 50.2,
+    "heading": 90.0,
+    "timestamp": "2025-10-16T23:45:00Z"
+  },
+  {
+    "device_id": "eld-2",
+    "vehicle_id": 1,
+    "lat": 32.08,
+    "lon": -81.09,
+    "speed": 12.3,
+    "heading": 270.0,
+    "timestamp": "2025-10-16T23:55:00Z"
+  },
+  {
+    "device_id": "eld-3",
+    "vehicle_id": 2,
+    "lat": 27.95,
+    "lon": -82.45,
+    "speed": 50.2,
+    "heading": 90.0,
+    "timestamp": "2025-10-17T00:10:00Z"
+  }
+]

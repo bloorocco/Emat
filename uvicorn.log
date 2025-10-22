@@ -1,66 +1,870 @@
-INFO:     Started server process [17734]
+INFO:     Started server process [240]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:60662 - "GET /api/terminals HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60663 - "GET /terminals HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60663 - "GET /api/terminals?t=1760062695977 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60664 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60664 - "GET /api/terminals?t=1760062738859 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60673 - "GET /api/terminals/7 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60673 - "DELETE /api/terminals/7 HTTP/1.1" 204 No Content
-INFO:     127.0.0.1:60673 - "GET /api/terminals?t=1760062764891 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60673 - "GET /api/terminals/6 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60673 - "DELETE /api/terminals/6 HTTP/1.1" 204 No Content
-INFO:     127.0.0.1:60673 - "GET /api/terminals?t=1760062768756 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60676 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60676 - "GET /api/terminals?t=1760062790341 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60678 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60678 - "GET /api/terminals?t=1760062807841 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60679 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60679 - "GET /api/terminals?t=1760062830679 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60684 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60684 - "GET /api/terminals?t=1760062845008 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60685 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60685 - "GET /api/terminals?t=1760062860058 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60687 - "POST /api/terminals HTTP/1.1" 201 Created
-INFO:     127.0.0.1:60687 - "GET /api/terminals?t=1760062911093 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60691 - "GET / HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60691 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60691 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60696 - "GET /assets/styles.css HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60696 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60696 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60697 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60697 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60698 - "GET /terminals HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60698 - "GET /api/terminals?t=1760063220613 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60698 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60698 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60698 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60698 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60738 - "GET / HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60738 - "GET /trucks HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60738 - "GET /api/vehicles HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60739 - "GET /map HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60739 - "GET /map/ HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60739 - "GET /api/positions HTTP/1.1" 200 OK
-INFO:     ('127.0.0.1', 60744) - "WebSocket /ws/positions" [accepted]
+INFO:     127.0.0.1:58117 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58121 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58121 - "GET /assets/styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58121 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/terminals?t=1760239479829 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58121 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58125 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58125 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:58125 - "GET /map/ HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 58126) - "WebSocket /ws/positions" [accepted]
 INFO:     connection open
+INFO:     127.0.0.1:58125 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "GET /api/auth/whoami HTTP/1.1" 200 OK
 INFO:     connection closed
-INFO:     127.0.0.1:60762 - "DELETE /api/terminals/7/staff?name=Alice HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:60765 - "GET /api/terminals/7 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:60774 - "DELETE /api/terminals/5/staff?name=Joe%20Tucker HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60778 - "GET /api/terminals/5 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60799 - "GET / HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60799 - "GET / HTTP/1.1" 304 Not Modified
-INFO:     127.0.0.1:60799 - "GET /map HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60799 - "GET /map/ HTTP/1.1" 304 Not Modified
-INFO:     ('127.0.0.1', 60801) - "WebSocket /ws/positions" [accepted]
+INFO:     127.0.0.1:58124 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58124 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58125 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58128 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58129 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58129 - "GET /trailers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58129 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58129 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58128 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58128 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58128 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58128 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET /api/terminals?t=1760239507590 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58131 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58131 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58134 - "GET /trucks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58134 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58135 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58134 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58135 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58135 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58135 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "GET /api/vehicles/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58138 - "GET /api/terminals?t=1760239670159 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58139 - "GET /assets/animate.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58139 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58139 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59829 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59833 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59833 - "GET /docs HTTP/1.1" 200 OK
+/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/openapi/utils.py:225: UserWarning: Duplicate Operation ID api_export_vehicles_api_vehicles_export_get for function api_export_vehicles at /Users/jackson/Downloads/emat/emat/app.py
+  warnings.warn(message, stacklevel=1)
+INFO:     127.0.0.1:59833 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59833 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59833 - "GET /assets/styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59834 - "GET /assets/animate.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59837 - "GET /assets/auth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59837 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59837 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59834 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59839 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59840 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59840 - "GET /trailers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59840 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59839 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59840 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59838 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59859 - "GET /assets/auth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /trailers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /trailers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /trucks/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/terminals?t=1760276652703 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /assets/modal.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/terminals?t=1760276655170 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/terminals?t=1760276657156 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59871 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59870 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59872 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59873 - "POST /api/drivers/login HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+  |     response_sent.set()
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/anyio/_backends/_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    |     return await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    |     response_sent.set()
+    |   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    |     return await call_next(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    |     raise app_exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    | AttributeError: 'dict' object has no attribute 'badge'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    response_sent.set()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    return await call_next(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    raise app_exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+AttributeError: 'dict' object has no attribute 'badge'
+INFO:     127.0.0.1:59876 - "POST /api/drivers/login HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+  |     response_sent.set()
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/anyio/_backends/_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    |     return await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    |     response_sent.set()
+    |   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    |     return await call_next(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    |     raise app_exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    | AttributeError: 'dict' object has no attribute 'badge'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    response_sent.set()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    return await call_next(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    raise app_exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+AttributeError: 'dict' object has no attribute 'badge'
+INFO:     127.0.0.1:59877 - "POST /api/drivers/login HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+  |     response_sent.set()
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/anyio/_backends/_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    |     return await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    |     response_sent.set()
+    |   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    |     return await call_next(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    |     raise app_exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    | AttributeError: 'dict' object has no attribute 'badge'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    response_sent.set()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    return await call_next(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    raise app_exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+AttributeError: 'dict' object has no attribute 'badge'
+INFO:     127.0.0.1:59878 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59879 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59880 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59880 - "POST /api/drivers/login HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+  |     response_sent.set()
+  |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/anyio/_backends/_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    |     return await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    |     response_sent.set()
+    |   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    |     return await call_next(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    |     raise app_exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    |   File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    |     ds = [d for d in list_drivers() if (d.badge or '') == badge]
+    | AttributeError: 'dict' object has no attribute 'badge'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/protocols/http/h11_impl.py", line 406, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/uvicorn/middleware/proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 189, in __call__
+    response_sent.set()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 187, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 399, in auth_middleware
+    return await call_next(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 163, in call_next
+    raise app_exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/jackson/Library/Python/3.9/lib/python/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in api_driver_login
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+  File "/Users/jackson/Downloads/emat/emat/app.py", line 166, in <listcomp>
+    ds = [d for d in list_drivers() if (d.badge or '') == badge]
+AttributeError: 'dict' object has no attribute 'badge'
+INFO:     127.0.0.1:59882 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59882 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59882 - "GET /terminals/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59882 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59883 - "GET /api/terminals/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59882 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59882 - "GET /api/terminals/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/terminals?t=1760276706565 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:59887 - "GET /map/ HTTP/1.1" 304 Not Modified
+INFO:     ('127.0.0.1', 59889) - "WebSocket /ws/positions" [accepted]
 INFO:     connection open
-INFO:     127.0.0.1:60799 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59888 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
 INFO:     connection closed
-INFO:     127.0.0.1:60799 - "GET /trailers HTTP/1.1" 307 Temporary Redirect
-INFO:     127.0.0.1:60799 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59886 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59901 - "GET /assets/auth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59920 - "GET /assets/auth.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59928 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59928 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59928 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59929 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59929 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59929 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59928 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59930 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59934 - "GET /trucks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59934 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59934 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59935 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59934 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59935 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59935 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59935 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59936 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59938 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59939 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59940 - "GET /api/terminals?t=1760276985185 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59941 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59942 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59942 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59943 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59943 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59942 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59945 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59946 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     ('127.0.0.1', 59948) - "WebSocket /ws/positions" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59946 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59947 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59947 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59947 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59947 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:59949 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59947 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59950 - "GET /trucks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59950 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59950 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59953 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59954 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59954 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59953 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59953 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59953 - "GET /api/vehicles/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /trucks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59957 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59958 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59959 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59959 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59959 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59960 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59961 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59962 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59963 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59964 - "GET /api/terminals?t=1760277074412 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /api/terminals/12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /api/terminals/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59966 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59966 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59967 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59968 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59967 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59967 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59967 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59969 - "GET /admin/assign HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59969 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59969 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59969 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59969 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59970 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60016 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60016 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60018 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60018 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60018 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60016 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60016 - "GET /map HTTP/1.1" 307 Temporary Redirect
+INFO:     ('127.0.0.1', 60020) - "WebSocket /ws/positions" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60016 - "GET /api/positions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:60017 - "GET /api/terminals?t=1760277392458 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60016 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60017 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /api/terminals?t=1760277490092 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/terminals?t=1760277493319 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60040 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60040 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60040 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60037 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60044 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "GET /trucks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60064 - "GET /assets/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60086 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60086 - "GET /api/terminals?t=1760277687562 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60085 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60111 - "GET /api/terminals?t=1760277846784 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60134 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60134 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/stats/summary?days=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60134 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/auth/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/terminals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/auth/whoami HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60132 - "GET /api/auth/config HTTP/1.1" 200 OK
 INFO:     Shutting down
 INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)

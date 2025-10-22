@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.venv/
+
+# SQLite db
+data/emat.db
+
+# Logs
+*.log
+uvicorn*.log
+gunicorn.log
+
+# Byte-compiled / caches
+*.pyc

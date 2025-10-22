@@ -612,27 +612,7 @@ def api_patch_vehicle(vid: int, payload: Dict[str, Any], request: Request):
         return JSONResponse({'detail': 'vehicle not found'}, status_code=404)
     write_vehicles(items)
     return JSONResponse(content=it)
-
-
-@app.get('/api/vehicles/export')
-def api_export_vehicles(request: Request, type: Optional[str] = None):
-    # produce CSV of vehicles, optional filter by type (truck/trailer)
-    items = read_vehicles()
-    if type and type in ('truck', 'trailer'):
-        items = [it for it in items if it.get('type') == type]
-    import io, csv
-    out = io.StringIO()
-    writer = csv.writer(out)
-    header = ['id', 'type', 'name', 'plate', 'vin_number', 'gps_number', 'location', 'terminal_id', 'notes', 'in_service']
-    writer.writerow(header)
-    for it in items:
-        row = [it.get('id'), it.get('type'), it.get('name'), it.get('plate'), it.get('vin_number',''), it.get('gps_number',''), it.get('location',''), it.get('terminal_id',''), it.get('notes',''), it.get('in_service', True)]
-        writer.writerow(row)
-    csvtxt = out.getvalue()
-    from fastapi.responses import PlainTextResponse
-    resp = PlainTextResponse(csvtxt, media_type='text/csv')
-    resp.headers['Content-Disposition'] = 'attachment; filename="vehicles.csv"'
-    return resp
+ 
 
 
 @app.post("/api/vehicles/{vid}/assign")
@@ -701,6 +681,10 @@ def _seed_positions():
             "source": "sim",
         }
 
+# ELD endpoints moved to backend. Include the router here so the app entrypoint remains the same.
+from backend.eld import router as eld_router
+app.include_router(eld_router)
+
 def _step_position(p: Dict[str, Any]) -> None:
     meters = random.uniform(10, 40)
     dlat = (meters / 111_320) * math.cos(math.radians(p["heading"]))
@@ -751,11 +735,20 @@ async def _broadcast_positions():
             del _ws_clients[ws]
 
 async def _sim_loop():
-    while True:
-        for p in _positions.values():
-            _step_position(p)
-        await _broadcast_positions()
-        await asyncio.sleep(3)
+    try:
+        while True:
+            for p in _positions.values():
+                _step_position(p)
+            await _broadcast_positions()
+            await asyncio.sleep(3)
+    except asyncio.CancelledError:
+        # Expected during shutdown; exit quietly
+        return
+    except Exception:
+        # Log unexpected exceptions and exit the loop to avoid destabilizing shutdown
+        import traceback
+        traceback.print_exc()
+        return
 
 @app.get("/api/positions")
 def api_positions(request: Request):
@@ -841,8 +834,17 @@ async def _shutdown():
     global _sim_task
     if _sim_task:
         _sim_task.cancel()
-        with contextlib.suppress(Exception):
+        try:
             await _sim_task
+        except asyncio.CancelledError:
+            # Task was cancelled — this is expected, swallow it.
+            pass
+        except Exception:
+            # Unexpected error while awaiting shutdown; log and continue
+            import traceback
+            traceback.print_exc()
+        finally:
+            _sim_task = None
 
 
 @app.get("/health")

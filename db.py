@@ -1,8 +1,9 @@
 from sqlmodel import SQLModel, create_engine, Session
 from pathlib import Path
 from typing import Optional
-from models import Driver, Shift, Bonus, ActionRule, RewardItem
+from models import Driver, Shift, Bonus, ActionRule, RewardItem, Vehicle, EldReport
 import json
+from pathlib import Path as _P
 
 DB_PATH = Path(__file__).parent / 'data' / 'emat.db'
 DB_URL = f"sqlite:///{DB_PATH}"
@@ -40,6 +41,53 @@ def migrate_from_json():
         for b in data.get('bonuses', []):
             bn = Bonus(id=b.get('id'), driver_id=b.get('driver_id'), ts=b.get('ts'), amount=b.get('amount'), notes=b.get('notes',''))
             session.merge(bn)
+        session.commit()
+
+    # vehicles
+    VEH_FILE = Path(__file__).parent / 'ui' / 'assets' / 'vehicles.json'
+    try:
+        with open(VEH_FILE, 'r', encoding='utf-8') as f:
+            vdata = json.load(f)
+    except Exception:
+        vdata = []
+    with Session(engine) as session:
+        for v in vdata:
+            veh = Vehicle(
+                id=v.get('id'),
+                type=v.get('type',''),
+                location=v.get('location'),
+                name=v.get('name',''),
+                plate=v.get('plate'),
+                notes=v.get('notes',''),
+                vin_number=v.get('vin_number'),
+                gps_number=v.get('gps_number'),
+                in_service=v.get('in_service', True),
+                terminal_id=v.get('terminal_id')
+            )
+            session.merge(veh)
+        session.commit()
+
+    # eld reports
+    ELD_FILE = Path(__file__).parent / 'ui' / 'assets' / 'eld_reports.json'
+    try:
+        with open(ELD_FILE, 'r', encoding='utf-8') as f:
+            edata = json.load(f)
+    except Exception:
+        edata = []
+    with Session(engine) as session:
+        for e in edata:
+            # e may be in different shapes; attempt to pick fields
+            rep = EldReport(
+                id=e.get('id'),
+                device_id=e.get('device_id') or e.get('device') or e.get('deviceId') or '',
+                vehicle_id=e.get('vehicle_id') or e.get('vehicleId') or None,
+                lat=float(e.get('lat') or e.get('latitude') or 0.0),
+                lon=float(e.get('lon') or e.get('longitude') or 0.0),
+                speed=e.get('speed'),
+                heading=e.get('heading'),
+                timestamp=e.get('ts') or e.get('timestamp') or e.get('time')
+            )
+            session.merge(rep)
         session.commit()
     # rewards
     from rewards_state import DATA_FILE as RWD_FILE

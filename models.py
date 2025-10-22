@@ -33,3 +33,27 @@ class RewardItem(SQLModel, table=True):
     name: str
     cost: int
     description: Optional[str] = ''
+
+
+class Vehicle(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    type: str
+    location: Optional[str] = None
+    name: str
+    plate: Optional[str] = None
+    notes: Optional[str] = ''
+    vin_number: Optional[str] = None
+    gps_number: Optional[str] = None
+    in_service: Optional[bool] = True
+    terminal_id: Optional[int] = None
+
+
+class EldReport(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    device_id: str
+    vehicle_id: Optional[int] = None
+    lat: float
+    lon: float
+    speed: Optional[float] = None
+    heading: Optional[float] = None
+    timestamp: Optional[str] = None

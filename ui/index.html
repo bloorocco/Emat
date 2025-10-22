@@ -20,11 +20,12 @@
     @media (max-width: 600px){ .grid{grid-template-columns:1fr} .toolbar{justify-content:flex-start;flex-wrap:wrap} }
   </style>
 </head>
-<body class="soft">
+<body class="soft dashboard-grid">
+  <div class="brand-strip" aria-hidden="true"></div>
   <div class="wrap">
-    <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+  <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
   <h1 style="margin:0">Landmark Fleet Dashboard</h1>
-    <div id="centerCity" class="center-city"></div>
+  <div id="centerCity" class="center-city"></div>
     <div class="toolbar">
         <form id="dashSearch" action="/trucks" method="get" style="display:flex;gap:8px;align-items:center">
           <select name="type" class="search-input" style="width:120px">

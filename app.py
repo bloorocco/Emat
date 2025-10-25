@@ -857,6 +857,14 @@ def api_health(request: Request):
         return JSONResponse({"ok": False, "error": str(e)}, status_code=500)
 
 
+@app.get("/health/env")
+def api_health_env():
+    """Return which required environment variables are missing (empty list = good)."""
+    required = ["SECRET_KEY", "DATABASE_URL"]
+    missing = [k for k in required if not os.environ.get(k)]
+    return JSONResponse({"ok": True, "missing_env": missing})
+
+
 @app.get('/api/stats/summary')
 def api_stats_summary(days: int = 30):
     """Return synthetic time-series for the dashboard:

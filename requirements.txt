@@ -14,7 +14,7 @@ gunicorn==23.0.0
 # Optional: install uvicorn with extras for better performance (uvloop, httptools)
 # pip install "uvicorn[standard]"
 
-# Additional production/runtime deps
+# Additional production/runtime deps (kept pinned where possible)
 python-multipart==0.0.6
 aiofiles==23.1.0
 python-dotenv==1.0.0

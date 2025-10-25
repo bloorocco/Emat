@@ -4,6 +4,10 @@ __pycache__/
 
 # SQLite db
 data/emat.db
+*.db
+
+# Local env files
+.env
 
 # Logs
 *.log

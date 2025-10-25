@@ -4,6 +4,7 @@ from typing import List, Dict, Any, Literal, Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 import re
 from auth import make_token, verify_token
 import os
@@ -24,6 +25,9 @@ def _resolve_secure_cookie(request: Optional[Request] = None) -> bool:
       4. Default to False (useful for local development)
     """
     v = SECURE_COOKIES
+    # default to secure cookies in production unless explicitly overridden
+    if ENV == 'production' and v is None:
+        return True
     if isinstance(v, str):
         if v.lower() in ('1', 'true', 'yes'):
             return True
@@ -50,6 +54,28 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Landmark Fleet Dashboard")
+
+# ENV: 'production' when deployed; default to '' for local dev
+ENV = os.environ.get('ENV', '').lower()
+if ENV != 'production':
+    # Load local .env for development convenience (do NOT use in production)
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except Exception:
+        pass
+
+# Configure CORS in production only (restrict to a single domain or list via CORS_ORIGINS)
+if ENV == 'production':
+    cors_origins = os.environ.get('CORS_ORIGINS', 'https://YOURDOMAIN')
+    origins = [o.strip() for o in cors_origins.split(',') if o.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["*"],
+    )
 from terminals_api import router as terminals_api_router
 app.include_router(terminals_api_router)
 from terminals_routes import router as terminals_router
@@ -857,10 +883,21 @@ def api_health(request: Request):
         return JSONResponse({"ok": False, "error": str(e)}, status_code=500)
 
 
+@app.get("/healthz")
+def api_healthz():
+    """Simple liveness probe used by platforms."""
+    return JSONResponse({"ok": True})
+
+
 @app.get("/health/env")
 def api_health_env():
-    """Return which required environment variables are missing (empty list = good)."""
-    required = ["SECRET_KEY", "DATABASE_URL"]
+    """Return which required environment variables are missing.
+    Required always: SECRET_KEY, ENV
+    If ENV == 'production' then DATABASE_URL is also required (Postgres or a production DB URL)
+    """
+    required = ["SECRET_KEY", "ENV"]
+    if os.environ.get('ENV', '').lower() == 'production':
+        required.append('DATABASE_URL')
     missing = [k for k in required if not os.environ.get(k)]
     return JSONResponse({"ok": True, "missing_env": missing})
 

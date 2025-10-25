@@ -13,3 +13,12 @@ gunicorn==23.0.0
 
 # Optional: install uvicorn with extras for better performance (uvloop, httptools)
 # pip install "uvicorn[standard]"
+
+# Additional production/runtime deps
+python-multipart==0.0.6
+aiofiles==23.1.0
+python-dotenv==1.0.0
+# If you will use Postgres in production, install psycopg2-binary
+psycopg2-binary==2.9.7
+# Optional for error tracking
+sentry-sdk==1.16.0
